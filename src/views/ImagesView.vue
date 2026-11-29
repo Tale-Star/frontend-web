@@ -253,7 +253,7 @@ onMounted(loadResources)
           <div class="free-form-intro">
             <span class="eyebrow">Prompt libre</span>
             <h2>Describe tu escena</h2>
-            <p>Escribe @ para insertar un personaje guardado. Al generar, el backend agrega su descripción y traduce el prompt al inglés.</p>
+            <p>Escribe @ para incluir un personaje guardado en la solicitud de generación.</p>
           </div>
           <label class="form-field">
             <span class="form-label">Prompt</span>
@@ -301,12 +301,12 @@ onMounted(loadResources)
             :max="4294967295"
           />
           <p class="form-hint seed-note">
-            Usa la misma seed si quieres repetir una composición con cambios pequeños.
+            La seed se incluye en la solicitud de generación.
           </p>
         </div>
 
         <footer class="builder-footer">
-          <span class="form-hint">La generación usa el servicio real del backend.</span>
+          <span class="form-hint">En esta demo, el backend devuelve imágenes de muestra preexistentes.</span>
           <BaseButton
             variant="primary"
             size="large"

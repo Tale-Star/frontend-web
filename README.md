@@ -10,7 +10,7 @@ Requiere Node.js 22 o compatible con Vite 6.
 npm install
 ```
 
-Crea `.env` desde `.env.example` y configura la URL de la API:
+Para desarrollo local, crea `.env` desde `.env.example` para apuntar al backend local.
 
 ```dotenv
 VITE_API_BASE_URL=http://127.0.0.1:8000/api/v1
@@ -30,6 +30,14 @@ npm run dev
 
 Vite sirve la aplicación en `http://127.0.0.1:5173`. El backend permite ese origen en su configuración CORS local predeterminada. La referencia OpenAPI del backend está en `/docs`.
 
+## Despliegue en Azure
+
+Ejecuta `npm ci` y `npm run build`. Sirve `dist/` desde el mismo origen que la API. La aplicación usa `/api/v1` por defecto. Si necesitas otro origen, establece `VITE_API_BASE_URL` antes de compilar, con el prefijo `/api/v1`.
+
+En Caddy, envía `/api/v1`, `/api/v1/*`, `/health`, `/docs` y `/openapi.json` al backend conservando las rutas. Para las rutas del frontend, sirve los archivos de `dist/` con `index.html` como respaldo de navegación.
+
+En esta demo, las solicitudes de generación devuelven muestras preexistentes de imágenes, ilustraciones de cuentos y audio.
+
 ## Rutas principales
 
 - `/images` — generación de imágenes y selección de recursos reales.
@@ -42,7 +50,7 @@ Vite sirve la aplicación en `http://127.0.0.1:5173`. El backend permite ese ori
 
 Las rutas de trabajo requieren sesión. Si no hay sesión válida, la aplicación lleva al login y conserva la ruta solicitada para volver después.
 
-En los prompts de imágenes y en las páginas de cuentos puedes escribir `@` para elegir un personaje guardado. Al generar una ilustración, el backend resuelve la mención con la descripción del personaje y traduce el prompt en español al inglés.
+En los prompts de imágenes y en las páginas de cuentos puedes escribir `@` para incluir un personaje guardado en la solicitud de generación.
 
 ## Arquitectura
 

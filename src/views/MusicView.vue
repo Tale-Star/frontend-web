@@ -133,7 +133,7 @@ onBeforeUnmount(() => audioElement.value?.pause())
       <div class="page-heading-copy">
         <span class="eyebrow">Tale Star · Música</span>
         <h1>Crea una canción</h1>
-        <p>Diseña la dirección musical y estructura cada parte antes de generar tu audio.</p>
+        <p>Define la dirección musical y la estructura de la solicitud de generación.</p>
       </div>
     </header>
 
@@ -142,7 +142,7 @@ onBeforeUnmount(() => audioElement.value?.pause())
         <div class="panel-title-row">
           <div>
             <h2>Dirección musical</h2>
-            <p>El prompt combina estos valores en el caption final de ACE-Step.</p>
+            <p>Estos valores se combinan en la descripción musical de la solicitud.</p>
           </div>
           <span class="contract-note">Opciones de texto libre</span>
         </div>
@@ -432,7 +432,7 @@ onBeforeUnmount(() => audioElement.value?.pause())
       <div class="panel-title-row generation-title-row">
         <div>
           <h2>Generación</h2>
-          <p>Resumen del render y reproducción del audio recibido desde el backend.</p>
+          <p>En esta demo, el backend devuelve audio de muestra preexistente.</p>
         </div>
         <span
           class="status-pill"
@@ -469,7 +469,7 @@ onBeforeUnmount(() => audioElement.value?.pause())
             />
             <div>
               <strong>
-                {{ submitting ? 'Enviando solicitud' : loadingAsset ? 'Cargando audio real' : jobStatusLabel }}
+                {{ submitting ? 'Enviando solicitud' : loadingAsset ? 'Cargando audio' : jobStatusLabel }}
               </strong>
               <small>
                 {{ job?.attempts ? `Intento de worker: ${job.attempts}` : 'El backend no publica un porcentaje de progreso.' }}

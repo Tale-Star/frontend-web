@@ -436,6 +436,9 @@ onMounted(() => void loadRequestedStory())
               {{ pageError || pageImageError || generationError }}
             </div>
 
+            <p class="form-hint">
+              En esta demo, el backend devuelve ilustraciones de muestra preexistentes.
+            </p>
             <footer class="editor-footer">
               <div class="editor-actions">
                 <BaseButton
@@ -503,7 +506,7 @@ onMounted(() => void loadRequestedStory())
               <img
                 v-if="previewImageUrl"
                 :src="previewImageUrl"
-                alt="Ilustración real de la página"
+                alt="Ilustración de la página"
               >
               <div
                 v-else

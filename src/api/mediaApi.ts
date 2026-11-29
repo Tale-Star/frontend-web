@@ -3,13 +3,13 @@ import { httpClient } from '@/api/HttpClient'
 
 export const mediaApi = {
   async loadAsset(resourceUrl: string, signal?: AbortSignal): Promise<string> {
-    const base = new URL(environment.apiBaseUrl)
-    const assetPath = new URL(resourceUrl, base.origin).pathname
-    const basePath = base.pathname.replace(/\/+$/, '')
-    const endpoint = assetPath.startsWith(basePath)
-      ? assetPath.slice(basePath.length)
-      : assetPath
-    const blob = await httpClient.getBlob(endpoint || assetPath, signal)
+    const base = new URL(environment.apiBaseUrl + '/', window.location.origin)
+    const asset = new URL(resourceUrl, base)
+    // Use the configured API host for authenticated media, including absolute links from the backend.
+    const endpoint = asset.pathname.startsWith(base.pathname)
+      ? asset.pathname.slice(base.pathname.length)
+      : asset.pathname
+    const blob = await httpClient.getBlob('/' + endpoint + asset.search, signal)
     return URL.createObjectURL(blob)
   },
 
