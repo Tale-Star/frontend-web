@@ -310,14 +310,14 @@ onMounted(loadResources)
           <BaseButton
             variant="primary"
             size="large"
-            :disabled="submitting"
+            :disabled="submitting || polling"
             @click="generate"
           >
             <UiIcon
               name="sparkle"
               :size="16"
             />
-            {{ submitting ? 'Enviando…' : polling ? 'Generar otra imagen' : hasGeneratedImage ? 'Regenerar imagen' : 'Generar imagen' }}
+            {{ submitting ? 'Enviando…' : polling ? 'Procesando…' : hasGeneratedImage ? 'Regenerar imagen' : 'Generar imagen' }}
           </BaseButton>
         </footer>
       </BasePanel>

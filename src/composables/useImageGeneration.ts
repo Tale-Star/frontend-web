@@ -155,7 +155,7 @@ export function useImageGeneration() {
     payload: ImageGenerationRequest,
     onComplete?: GenerationCompletion,
   ): Promise<GenerationJob | null> {
-    if (submitting.value) return null
+    if (submitting.value || polling.value) return null
     stopRun()
     const currentRun = runId
     controller = new AbortController()

@@ -460,14 +460,14 @@ onMounted(() => void loadRequestedStory())
               </div>
               <BaseButton
                 type="button"
-                :disabled="savingPage || generating"
+                :disabled="savingPage || generating || polling"
                 @click="generatePageImage"
               >
                 <UiIcon
                   name="sparkle"
                   :size="14"
                 />
-                {{ generating ? 'Enviando…' : polling ? 'Generar otra ilustración' : 'Generar ilustración' }}
+                {{ generating ? 'Enviando…' : polling ? 'Procesando…' : 'Generar ilustración' }}
               </BaseButton>
             </footer>
             <p
